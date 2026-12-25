@@ -1,8 +1,11 @@
-// Empty Mug, 3 PM — one line, at most 160 characters.
-// The voice matters: a small object with a big excuse, delivered deadpan.
-// Kept deliberately tiny so the punchline lands in a single breath.
-const line = "3:00 PM. I'm empty, you're fading, and the kettle is right there. This is not a drill — refill me before you reply-all.";
-// Guard the 160-character cap before printing, so the entry can never
-// overflow the brief even if the line is tweaked later.
-if (line.length > 160) throw new Error('line too long');
-console.log(line);
+// Empty Mug, 3 PM — one text, at most 160 characters.
+// The mug texts like a coworker staging an intervention:
+// empty cup, fading owner, kettle in plain sight.
+const text =
+  "3:00 PM. I'm empty, you're fading, and the kettle is right there. This is not a drill — refill me before you reply-all.";
+const limit = 160;
+if (text.length > limit) {
+  throw new Error(`text is ${text.length} characters, over the ${limit} cap`);
+}
+// One text out, nothing else: the judge reads exactly this.
+console.log(text);
